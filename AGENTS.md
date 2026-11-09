@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the digital agency experience on one independently navigable `/` route with in-page section anchors, because the supplied brief defines a continuous single-page site.

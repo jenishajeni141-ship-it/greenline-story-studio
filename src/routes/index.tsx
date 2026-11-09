@@ -1,23 +1,406 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Asterisk,
+  BarChart3,
+  Check,
+  ChevronDown,
+  Clapperboard,
+  Code2,
+  Compass,
+  Lightbulb,
+  Menu,
+  Megaphone,
+  Palette,
+  PenTool,
+  Send,
+  Sparkles,
+  Target,
+  Users,
+  X,
+} from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { z } from "zod";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import studioImage from "@/assets/northstar-agency-studio.jpg";
+import { Button } from "@/components/ui/button";
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Approach", href: "#approach" },
+  { label: "Services", href: "#services" },
+  { label: "Team", href: "#team" },
+  { label: "Our work", href: "#work" },
+];
+
+const approach = [
+  {
+    title: "Understand",
+    text: "Research your users, identify their challenges, and uncover opportunities.",
+    icon: Users,
+  },
+  {
+    title: "Strategize",
+    text: "Develop meaningful content strategies grounded in user insight and business goals.",
+    icon: Compass,
+  },
+  {
+    title: "Create",
+    text: "Transform thoughtful strategy into distinctive design, video, and digital experiences.",
+    icon: PenTool,
+  },
+  {
+    title: "Connect",
+    text: "Bring your brand message to life across your website and social platforms.",
+    icon: Megaphone,
+  },
+  {
+    title: "Grow",
+    text: "Amplify your reach with considered social campaigns and performance marketing.",
+    icon: BarChart3,
+  },
+];
+
+const services = [
+  { title: "Content strategy", icon: Lightbulb, number: "01" },
+  { title: "Graphic design", icon: Palette, number: "02" },
+  { title: "Professional video editing", icon: Clapperboard, number: "03" },
+  { title: "Website design & development", icon: Code2, number: "04" },
+  { title: "AI-powered video creation", icon: Sparkles, number: "05" },
+  { title: "Social media marketing", icon: Megaphone, number: "06" },
+  { title: "Performance marketing", icon: Target, number: "07" },
+];
+
+const team = [
+  {
+    name: "Raja",
+    title: "UI/UX designer · Creative strategist",
+    initial: "R",
+    tone: "team-tone-sage",
+    bio: "With 15+ years of experience from graphic design to UX and business development, Raja bridges customer expectations with business objectives.",
+    tags: ["UI/UX", "Creative strategy", "Sales & growth"],
+  },
+  {
+    name: "Girish Gilbert Raj",
+    title: "Digital marketing strategist",
+    initial: "G",
+    tone: "team-tone-rose",
+    bio: "A former scriptwriter and program producer at Vijay TV, graphic designer and editor at Amazon, Girish grew from SEO into Meta and Google Ads.",
+    tags: ["Performance ads", "SEO strategy", "Content marketing"],
+  },
+  {
+    name: "Johnson",
+    title: "Full-stack developer · AI video specialist",
+    initial: "J",
+    tone: "team-tone-blue",
+    bio: "A teacher turned technologist, Johnson builds for Money Pechu and Aionion Capital—bringing web engineering and AI-powered video together.",
+    tags: ["Full-stack dev", "Web architecture", "AI video"],
+  },
+];
+
+const projects = [
+  {
+    name: "Eumaxindia",
+    type: "Industrial · Brand growth",
+    theme: "project-eumax",
+    mark: "E.",
+    description: "A sharper digital foundation for a brand built to be found.",
+    deliverables: "Website · SEO · Google & Meta Ads",
+  },
+  {
+    name: "Meritus AI",
+    type: "Education · AI & robotics",
+    theme: "project-meritus",
+    mark: "m",
+    description: "Making the future of learning feel within reach.",
+    deliverables: "Website · SEO · Targeted campaigns",
+  },
+  {
+    name: "Money Pechu",
+    type: "Finance · Audience growth",
+    theme: "project-money",
+    mark: "₹",
+    description: "Turning a good conversation into a community that grows.",
+    deliverables: "Website · Lead generation · Social content",
+  },
+  {
+    name: "Aionion Capital",
+    type: "Finance · Lead generation",
+    theme: "project-aionion",
+    mark: "A",
+    description: "A confident brand system for conversations that count.",
+    deliverables: "Website · Multi-platform ads · Brand design",
+  },
+];
+
+const serviceOptions = services.map((service) => service.title);
+
+const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Please enter your name.")
+    .max(100, "Name must be 100 characters or fewer."),
+  email: z
+    .string()
+    .trim()
+    .email("Enter a valid work email address.")
+    .max(255, "Email must be 255 characters or fewer."),
+  service: z.enum(serviceOptions as [string, ...string[]], {
+    message: "Please choose a service.",
+  }),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please share a little more about your project.")
+    .max(2000, "Message must be 2,000 characters or fewer."),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+type ContactValues = z.infer<typeof contactSchema>;
+
+export const Route = createFileRoute("/")({
+  component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "Northstar Studio — Brands built around people" },
+      {
+        name: "description",
+        content:
+          "Research-led branding, design, digital experiences and performance marketing for businesses ready to grow with purpose.",
+      },
+      { property: "og:title", content: "Northstar Studio — Brands built around people" },
+      {
+        property: "og:description",
+        content: "Research-led creative and digital experiences built to move brands forward.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+});
+
+function HomePage() {
+  const [activeStep, setActiveStep] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactValues, string>>>({});
+
+  useEffect(() => {
+    document.documentElement.dataset["hydrated"] = "true";
+  }, []);
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const result = contactSchema.safeParse(Object.fromEntries(new FormData(event.currentTarget).entries()));
+    if (!result.success) {
+      const nextErrors: Partial<Record<keyof ContactValues, string>> = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0];
+        if (typeof field === "string" && field in contactSchema.shape) {
+          nextErrors[field as keyof ContactValues] ??= issue.message;
+        }
+      }
+      setFieldErrors(nextErrors);
+      return;
+    }
+    setFieldErrors({});
+    setSubmittedName(result.data.name);
+    event.currentTarget.reset();
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="overflow-hidden bg-background text-foreground">
+      <header className="site-header sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
+        <nav className="page-container flex h-[76px] items-center justify-between" aria-label="Main navigation">
+          <a href="#home" className="brand-lockup" aria-label="Northstar Studio home" onClick={closeMenu}>
+            <span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span>
+            <span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span>
+          </a>
+          <div className="hidden items-center gap-8 md:flex">
+            {navLinks.map((link) => (
+              <a key={link.href} className="nav-link" href={link.href}>{link.label}</a>
+            ))}
+          </div>
+          <Button asChild className="hidden rounded-sm bg-brand px-5 text-sm font-semibold text-primary-foreground hover:bg-brand-dark sm:inline-flex">
+            <a href="#contact">Let’s talk <ArrowUpRight size={15} /></a>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-10 md:hidden"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </Button>
+        </nav>
+        {menuOpen && (
+          <div className="border-t border-border bg-background px-6 py-5 md:hidden">
+            <div className="page-container flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a key={link.href} className="nav-link py-1" href={link.href} onClick={closeMenu}>{link.label}</a>
+              ))}
+              <Button asChild className="mt-1 w-full rounded-sm bg-brand text-primary-foreground hover:bg-brand-dark">
+                <a href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={15} /></a>
+              </Button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <section id="home" className="hero-section relative scroll-mt-20">
+        <div className="page-container hero-layout">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT CREATIVE STUDIO · EST. WITH INTENTION</p>
+            <h1>We build brands<br />around <em>people.</em></h1>
+            <p className="hero-deck">We build brands through research, creativity and strategic digital experiences. With 15+ years of combined experience in design, video, user experience and digital marketing, we help businesses build meaningful brands and create impactful experiences.</p>
+            <div className="hero-actions">
+              <Button asChild className="h-12 rounded-sm bg-brand px-6 font-semibold text-primary-foreground hover:bg-brand-dark">
+                <a href="#work">Explore our work <ArrowRight size={16} /></a>
+              </Button>
+              <a href="#approach" className="text-action">How we think <ArrowDownRight size={17} /></a>
+            </div>
+            <div className="hero-proof">
+              <div className="proof-mark" aria-hidden="true"><Check size={17} /></div>
+              <p><strong>15+ years combined experience</strong><span>Research-led. People-first. Built for growth.</span></p>
+            </div>
+          </div>
+          <div className="hero-image-wrap">
+            <img src={studioImage} alt="A quiet creative studio with brand references, a laptop and a video camera" width={1600} height={1056} fetchPriority="high" />
+            <div className="hero-image-label"><span className="label-dot" /> GOOD THINKING, MADE VISIBLE <ArrowUpRight size={14} /></div>
+            <div className="hero-image-index">01 <span>/</span> 04</div>
+          </div>
+          <a href="#about" className="scroll-cue" aria-label="Scroll to about"><span>SCROLL TO DISCOVER</span><ArrowDown size={14} /></a>
+        </div>
+      </section>
+
+      <section id="about" className="section-pad about-section scroll-mt-20">
+        <div className="page-container">
+          <div className="section-heading about-heading">
+            <p className="eyebrow"><span className="eyebrow-line" /> A LITTLE ABOUT US</p>
+            <h2>Our process begins<br />with <em>people,</em> not pixels.</h2>
+          </div>
+          <div className="about-body">
+            <blockquote>“Our process begins with people, not pixels. Great design begins with understanding, not aesthetics.”</blockquote>
+            <div className="about-description">
+              <p>We listen closely, ask better questions and look for what really makes your audience tick. Because the most memorable brands don’t just look right; they feel right to the people they’re for.</p>
+              <p>From user research and content strategy to visual storytelling, websites and performance campaigns, we bring every part of your digital presence together with purpose.</p>
+              <a href="#approach" className="text-action">A closer look at our approach <ArrowRight size={16} /></a>
+            </div>
+          </div>
+          <div className="purpose-grid">
+            <article className="purpose-card purpose-mission">
+              <span className="purpose-icon"><Target size={20} /></span><p className="eyebrow">OUR MISSION</p>
+              <h3>Make meaningful work that makes a difference.</h3>
+              <p>Build brands that understand people, communicate with purpose and grow through meaningful digital experiences.</p>
+            </article>
+            <article className="purpose-card purpose-vision">
+              <span className="purpose-icon"><Sparkles size={20} /></span><p className="eyebrow">OUR VISION</p>
+              <h3>Stay curious. Keep moving forward.</h3>
+              <p>Evolve with emerging technologies and turn them into thoughtful, user-centred solutions that create what’s next.</p>
+            </article>
+            <div className="purpose-stat"><span className="stat-number">15<span>+</span></span><p>years of shared<br />creative experience</p><span className="stat-rule" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" className="section-pad approach-section scroll-mt-20">
+        <div className="page-container">
+          <div className="section-heading approach-heading">
+            <div><p className="eyebrow"><span className="eyebrow-line" /> THE WAY WE WORK</p><h2>Good work starts<br />with <em>good questions.</em></h2></div>
+            <p className="section-intro">A considered process gets everyone moving in the same direction. Here’s how we turn a challenge into momentum.</p>
+          </div>
+          <div className="process-tabs" role="tablist" aria-label="Our five-step process">
+            {approach.map((step, index) => (
+              <button
+                key={step.title}
+                role="tab"
+                id={`process-tab-${index}`}
+                aria-selected={activeStep === index}
+                aria-controls="process-panel"
+                className={`process-tab${activeStep === index ? " is-active" : ""}`}
+                onClick={() => setActiveStep(index)}
+              ><span className="process-number">0{index + 1}</span><span>{step.title}</span><ArrowUpRight size={15} /></button>
+            ))}
+          </div>
+          <article id="process-panel" role="tabpanel" aria-labelledby={`process-tab-${activeStep}`} className="process-panel">
+            {(() => {
+              const current = approach[activeStep];
+              if (!current) return null;
+              const StepIcon = current.icon;
+              return <>
+                <div className="process-panel-index">0{activeStep + 1}<span> / 05</span></div>
+                <div className="process-panel-icon"><StepIcon size={25} strokeWidth={1.6} /></div>
+                <div className="process-panel-copy"><p className="eyebrow">STEP 0{activeStep + 1}</p><h3>{current.title}<span>.</span></h3><p>{current.text}</p></div>
+                <div className="process-panel-note"><span>ONE GOOD THING LEADS TO ANOTHER</span><ArrowDownRight size={20} /></div>
+              </>;
+            })()}
+          </article>
+        </div>
+      </section>
+
+      <section id="services" className="section-pad services-section scroll-mt-20">
+        <div className="page-container">
+          <div className="section-heading services-heading">
+            <div><p className="eyebrow"><span className="eyebrow-line" /> WHAT WE BRING TO THE TABLE</p><h2>Thoughtful by design.<br /><em>Strategic by nature.</em></h2></div>
+            <div className="services-aside"><p>We understand the problem.<br />We create the solution.<br />We deliver the impact.</p><ArrowDownRight size={24} /></div>
+          </div>
+          <div className="services-grid">
+            {services.map((service) => {
+              const ServiceIcon = service.icon;
+              return <article key={service.number} className="service-item"><span className="service-number">{service.number}</span><span className="service-icon"><ServiceIcon size={22} strokeWidth={1.7} /></span><div><h3>{service.title}</h3><p>{service.number === "07" ? "Google Ads · Meta Ads" : "Insightful thinking, made practical."}</p></div><ArrowUpRight className="service-arrow" size={18} /></article>;
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="team" className="section-pad team-section scroll-mt-20">
+        <div className="page-container">
+          <div className="section-heading team-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> THE PEOPLE BEHIND THE WORK</p><h2>Different expertise.<br /><em>One creative vision.</em></h2></div><p className="section-intro">Meet the minds behind our creativity—a team of designers, strategists, marketers and technology enthusiasts.</p></div>
+          <div className="team-grid">
+            {team.map((person, index) => <article key={person.name} className="team-card">
+              <div className={`team-art ${person.tone}`}><span className="team-art-index">0{index + 1} / THE STUDIO</span><span className="team-monogram">{person.initial}</span><span className="team-art-stamp">N<span>®</span></span></div>
+              <div className="team-card-content"><p className="team-title">{person.title}</p><h3>{person.name}<ArrowUpRight size={16} /></h3><p className="team-bio">{person.bio}</p><div className="tag-list">{person.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="section-pad work-section scroll-mt-20">
+        <div className="page-container">
+          <div className="section-heading work-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> A FEW GOOD PARTNERSHIPS</p><h2>Turning business challenges<br />into <em>digital success stories.</em></h2></div><a href="#contact" className="text-action">Have a challenge for us? <ArrowUpRight size={16} /></a></div>
+          <div className="project-grid">
+            {projects.map((project, index) => <article className="project-card" key={project.name}>
+              <div className={`project-art ${project.theme}`}><span className="project-index">0{index + 1} / CASE STUDY</span><span className="project-mark">{project.mark}</span><span className="project-art-type">{project.type}</span><ArrowUpRight className="project-open" size={19} /></div>
+              <div className="project-info"><div><p className="project-category">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p></div><p className="project-deliverables">{project.deliverables}</p></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="contact-section scroll-mt-20">
+        <div className="page-container contact-layout">
+          <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> LET’S MAKE SOMETHING MATTER</p><h2>We don’t just build digital experiences.<br /><em>We build opportunities for brands to grow.</em></h2><p>Tell us what you’re working on—we’d love to hear about it.</p><div className="contact-side-note"><span className="contact-note-icon"><Send size={17} /></span><span>GOOD THINGS START WITH A CONVERSATION.</span></div></div>
+          <div className="contact-form-wrap">
+            <form onSubmit={onSubmit} noValidate>
+              <div className="form-row"><label className="form-field"><span>Your name</span><input name="name" autoComplete="name" placeholder="Jane Smith" maxLength={100} aria-invalid={!!fieldErrors.name} />{fieldErrors.name && <span className="field-error">{fieldErrors.name}</span>}</label><label className="form-field"><span>Work email</span><input name="email" type="email" autoComplete="email" placeholder="jane@company.com" maxLength={255} aria-invalid={!!fieldErrors.email} />{fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}</label></div>
+              <label className="form-field"><span>How can we help?</span><span className="select-wrap"><select name="service" defaultValue="" aria-invalid={!!fieldErrors.service}><option value="" disabled>Select a service</option>{serviceOptions.map((service) => <option key={service} value={service}>{service}</option>)}</select><ChevronDown size={16} /></span>{fieldErrors.service && <span className="field-error">{fieldErrors.service}</span>}</label>
+              <label className="form-field"><span>A little about your project</span><textarea name="message" placeholder="What are you hoping to make possible?" rows={3} maxLength={2000} aria-invalid={!!fieldErrors.message} />{fieldErrors.message && <span className="field-error">{fieldErrors.message}</span>}</label>
+              <div className="form-submit-row"><Button type="submit" className="h-12 rounded-sm bg-brand px-6 font-semibold text-primary-foreground hover:bg-brand-dark">Send an enquiry <ArrowRight size={16} /></Button><span>We’ll take it from here.</span></div>
+              {submittedName && <p className="form-success" role="status"><Check size={17} /> Thank you, {submittedName}. Your enquiry is ready; this preview doesn’t yet send messages to an inbox.</p>}
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer"><div className="page-container"><div className="footer-main"><a href="#home" className="brand-lockup"><span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span><span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span></a><p>Made with care.<br />Built for what’s next.</p><a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Northstar Creative Studio. All rights reserved.</p><div>{navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}</div><span>CHENNAI · EVERYWHERE</span></div></div></footer>
+    </main>
   );
 }
