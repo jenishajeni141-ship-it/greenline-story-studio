@@ -27,6 +27,7 @@ import { z } from "zod";
 
 import studioImage from "@/assets/northstar-agency-studio.jpg";
 import { Button } from "@/components/ui/button";
+import { HeroScene, Marquee, MotionLayer } from "@/components/motion-layer";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -215,6 +216,7 @@ function HomePage() {
 
   return (
     <main className="overflow-hidden bg-background text-foreground">
+      <MotionLayer />
       <header className="site-header sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <nav className="page-container flex h-[76px] items-center justify-between" aria-label="Main navigation">
           <a href="#home" className="brand-lockup" aria-label="Northstar Studio home" onClick={closeMenu}>
@@ -276,10 +278,13 @@ function HomePage() {
             <img src={studioImage} alt="A quiet creative studio with brand references, a laptop and a video camera" width={1600} height={1056} fetchPriority="high" />
             <div className="hero-image-label"><span className="label-dot" /> GOOD THINKING, MADE VISIBLE <ArrowUpRight size={14} /></div>
             <div className="hero-image-index">01 <span>/</span> 04</div>
+            <HeroScene />
           </div>
           <a href="#about" className="scroll-cue" aria-label="Scroll to about"><span>SCROLL TO DISCOVER</span><ArrowDown size={14} /></a>
         </div>
       </section>
+
+      <Marquee />
 
       <section id="about" className="section-pad about-section scroll-mt-20">
         <div className="page-container">
