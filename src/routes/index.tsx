@@ -351,6 +351,8 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="cta-band"><div className="page-container"><h2>Let’s make something together!</h2><a href="#contact" className="cta-pill">Get in touch <ArrowRight size={16} /></a></div></section>
+
       <section id="services" className="section-pad services-section scroll-mt-20">
         <div className="page-container">
           <div className="section-heading services-heading">
@@ -389,6 +391,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <section className="cta-band"><div className="page-container"><h2>We make brands to stand out!</h2><a href="#work" className="cta-pill">Learn more <ArrowRight size={16} /></a></div></section>
 
       <section id="contact" className="contact-section scroll-mt-20">
         <div className="page-container contact-layout">
