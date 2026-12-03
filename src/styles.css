@@ -75,6 +75,8 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-pale: var(--brand-pale);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-foreground: var(--brand-surface-foreground);
   --color-project-sage: var(--project-sage);
   --color-project-pink: var(--project-pink);
   --color-project-citrus: var(--project-citrus);
@@ -105,6 +107,8 @@
   --brand: oklch(0.53 0.2 27);
   --brand-dark: oklch(0.39 0.12 27);
   --brand-pale: oklch(0.96 0.014 30);
+  --brand-surface: oklch(0.85 0.105 135);
+  --brand-surface-foreground: oklch(0.25 0.035 140);
   --project-sage: oklch(0.85 0.12 27);
   --project-pink: oklch(0.84 0.08 5);
   --project-citrus: oklch(0.9 0.12 100);
@@ -147,6 +151,8 @@
   --brand: oklch(0.53 0.2 27);
   --brand-dark: oklch(0.53 0.12 27);
   --brand-pale: oklch(0.26 0.012 30);
+  --brand-surface: oklch(0.85 0.105 135);
+  --brand-surface-foreground: oklch(0.25 0.035 140);
   --project-sage: oklch(0.38 0.024 30);
   --project-pink: oklch(0.39 0.05 5);
   --project-citrus: oklch(0.4 0.07 100);
@@ -473,23 +479,23 @@
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; filter: none; } .orb, .cube, .ring, .float-chip, .marquee-track, .brand-symbol svg { animation: none; } }
 
 /* ===== Proxima-style editorial blocks ===== */
-.hero-section{background:var(--color-brand);color:var(--color-primary-foreground);padding:120px 0 100px}
-.hero-section .eyebrow,.hero-section .hero-deck,.hero-section .text-action,.hero-section .hero-proof strong,.hero-section .hero-proof p>span,.hero-section .scroll-cue{color:var(--color-primary-foreground)}
-.hero-section .eyebrow-line{background:var(--color-primary-foreground)}
+.hero-section{background:var(--color-brand-surface);color:var(--color-brand-surface-foreground);padding:120px 0 100px}
+.hero-section .eyebrow,.hero-section .hero-deck,.hero-section .text-action,.hero-section .hero-proof strong,.hero-section .hero-proof p>span,.hero-section .scroll-cue{color:var(--color-brand-surface-foreground)}
+.hero-section .eyebrow-line{background:var(--color-brand-surface-foreground)}
 .hero-copy h1{font-weight:400;letter-spacing:-.02em}
-.hero-copy h1 em,.hero-section h1 em{color:var(--color-primary-foreground);font-style:normal;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.hero-copy h1 em,.hero-section h1 em{color:var(--color-brand-surface-foreground);font-style:normal;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .hero-section .bg-brand{background:var(--color-primary-foreground)!important;color:var(--color-brand)!important}
-.hero-image-wrap::before{border-color:var(--color-primary-foreground)}
+.hero-image-wrap::before{border-color:var(--color-brand-surface-foreground)}
 .section-heading h2,.contact-copy h2{font-weight:400;letter-spacing:-.02em}
 .section-heading h2 em,.contact-copy h2 em{font-style:normal;color:var(--color-brand)}
-.cta-band{background:var(--color-brand);color:var(--color-primary-foreground);padding:110px 0;overflow:hidden;position:relative}
+.cta-band{background:var(--color-brand-surface);color:var(--color-brand-surface-foreground);padding:110px 0;overflow:hidden;position:relative}
 .cta-band h2{margin:0 0 28px;font-size:clamp(34px,4.6vw,60px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .cta-band a.cta-pill{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;background:var(--color-primary-foreground);color:var(--color-brand);font-weight:600;font-size:14px;transition:transform .3s,box-shadow .3s}
 .cta-band a.cta-pill:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px oklch(0 0 0/.45)}
-.cta-band::after{content:"";position:absolute;right:-120px;top:50%;width:420px;height:420px;border:1px solid color-mix(in oklab,var(--color-primary-foreground) 35%,transparent);border-radius:50%;transform:translateY(-50%);animation:ringspin 24s linear infinite}
-.team-section{background:var(--color-brand);color:var(--color-primary-foreground)}
-.team-section .eyebrow,.team-section .section-intro,.team-section .section-heading h2 em{color:var(--color-primary-foreground)}
-.team-section .eyebrow-line{background:var(--color-primary-foreground)}
+.cta-band::after{content:"";position:absolute;right:-120px;top:50%;width:420px;height:420px;border:1px solid color-mix(in oklab,var(--color-brand-surface-foreground) 35%,transparent);border-radius:50%;transform:translateY(-50%);animation:ringspin 24s linear infinite}
+.team-section{background:var(--color-brand-surface);color:var(--color-brand-surface-foreground)}
+.team-section .eyebrow,.team-section .section-intro,.team-section .section-heading h2 em{color:var(--color-brand-surface-foreground)}
+.team-section .eyebrow-line{background:var(--color-brand-surface-foreground)}
 @media (max-width:767px){.hero-section{padding:80px 0 64px}.cta-band{padding:72px 0}.cta-band::after{width:240px;height:240px;right:-110px}}
 .services-section{background:var(--color-foreground)!important}
 .services-section .section-heading h2 em,.services-section .eyebrow{color:oklch(0.68 0.19 27)!important}
