@@ -275,6 +275,7 @@
 .service-icon { display: grid; width: 38px; height: 38px; place-items: center; background: color-mix(in oklab, var(--color-brand) 14%, transparent); color: var(--color-brand); }
 .service-item h3 { margin: 0; font-family: var(--font-serif); font-size: 17px; font-weight: 500; }
 .service-item p { margin: 5px 0 0; color: color-mix(in oklab, var(--color-primary-foreground) 63%, transparent); font-size: 10px; }
+.service-item .service-value { color: var(--color-brand); font-weight: 600; }
 .service-arrow { color: var(--color-brand); }
 .team-section { background: var(--color-background); }
 .team-heading { margin-bottom: 44px; }

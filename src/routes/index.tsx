@@ -45,95 +45,137 @@ const approach = [
   },
   {
     title: "Strategize",
-    text: "Develop meaningful content strategies grounded in user insight and business goals.",
+    text: "Develop meaningful content strategies based on user insights and business objectives.",
     icon: Compass,
   },
   {
     title: "Create",
-    text: "Transform thoughtful strategy into distinctive design, video, and digital experiences.",
+    text: "Transform strategic content into engaging designs, videos, and digital experiences.",
     icon: PenTool,
   },
   {
     title: "Connect",
-    text: "Bring your brand message to life across your website and social platforms.",
+    text: "Deliver your brand message through your website and social media platforms.",
     icon: Megaphone,
   },
   {
     title: "Grow",
-    text: "Amplify your reach with considered social campaigns and performance marketing.",
+    text: "Amplify your reach through social media marketing and Google Ads campaigns.",
     icon: BarChart3,
   },
 ];
 
 const services = [
-  { title: "Content strategy", icon: Lightbulb, number: "01" },
-  { title: "Graphic design", icon: Palette, number: "02" },
-  { title: "Professional video editing", icon: Clapperboard, number: "03" },
-  { title: "Website design & development", icon: Code2, number: "04" },
-  { title: "AI-powered video creation", icon: Sparkles, number: "05" },
-  { title: "Social media marketing", icon: Megaphone, number: "06" },
-  { title: "Performance marketing", icon: Target, number: "07" },
+  {
+    title: "Content strategy",
+    detail: "Turn customer needs and business goals into clear, purposeful messaging.",
+    value: "Stronger positioning, trust, and audience engagement.",
+    icon: Lightbulb,
+    number: "01",
+  },
+  {
+    title: "Graphic design",
+    detail: "Make your brand stand out and communicate its message with clarity.",
+    value: "Better brand recognition and visual communication.",
+    icon: Palette,
+    number: "02",
+  },
+  {
+    title: "Professional video editing",
+    detail: "Shape raw footage into stories that showcase your offer and hold attention.",
+    value: "More engaging storytelling and audience connection.",
+    icon: Clapperboard,
+    number: "03",
+  },
+  {
+    title: "Website design & development",
+    detail: "Build a credible, easy-to-use website that turns visitors into potential customers.",
+    value: "A stronger digital presence and more lead opportunities.",
+    icon: Code2,
+    number: "04",
+  },
+  {
+    title: "AI-powered video creation",
+    detail: "Bring concepts to life with new, AI-assisted ways to tell your brand story.",
+    value: "Creative flexibility and faster production possibilities.",
+    icon: Sparkles,
+    number: "05",
+  },
+  {
+    title: "Social media marketing",
+    detail: "Grow visibility, meaningful interactions, and a connected audience.",
+    value: "Greater brand awareness and stronger customer relationships.",
+    icon: Megaphone,
+    number: "06",
+  },
+  {
+    title: "Performance marketing (Google Ads & Meta Ads)",
+    detail: "Reach relevant prospects with targeted campaigns designed to generate leads.",
+    value: "Measurable performance and opportunities for business growth.",
+    icon: Target,
+    number: "07",
+  },
 ];
 
 const team = [
   {
     name: "Raja",
-    title: "UI/UX designer · Creative strategist",
+    title: "UI/UX designer · Creative strategist · Business & sales",
     initial: "R",
     tone: "team-tone-sage",
-    bio: "With 15+ years of experience from graphic design to UX and business development, Raja bridges customer expectations with business objectives.",
-    tags: ["UI/UX", "Creative strategy", "Sales & growth"],
+    bio: "With over 15 years of experience, Raja grew from graphic design into user experience and business development. He brings customer expectations and business goals together, making design purposeful, intuitive, and effective.",
+    tags: ["UI/UX", "Creative strategy", "Business development"],
   },
   {
     name: "Girish Gilbert Raj",
-    title: "Digital marketing strategist",
+    title: "Digital marketing · Content & performance",
     initial: "G",
     tone: "team-tone-rose",
-    bio: "A former scriptwriter and program producer at Vijay TV, graphic designer and editor at Amazon, Girish grew from SEO into Meta and Google Ads.",
-    tags: ["Performance ads", "SEO strategy", "Content marketing"],
+    bio: "Girish began in media as a scriptwriter and program producer at Vijay TV, then worked in graphic design and video editing at Amazon. From SEO, he grew into performance marketing across Google Ads and Meta Ads, bringing content and campaigns together.",
+    tags: ["Google & Meta Ads", "SEO", "Content strategy"],
   },
   {
     name: "Johnson",
     title: "Full-stack developer · AI video specialist",
     initial: "J",
     tone: "team-tone-blue",
-    bio: "A teacher turned technologist, Johnson builds for Money Pechu and Aionion Capital—bringing web engineering and AI-powered video together.",
-    tags: ["Full-stack dev", "Web architecture", "AI video"],
+    bio: "After starting out as a teacher, Johnson followed his interest in web design into full-stack development. He has contributed to the Money Pechu and Aionion Capital websites and creates AI-powered video content.",
+    tags: ["Full-stack development", "Web design", "AI video"],
   },
 ];
 
 const projects = [
   {
     name: "Eumaxindia",
-    type: "Industrial · Brand growth",
+    type: "Advertising agency · Digital growth",
     theme: "project-eumax",
     mark: "E.",
-    description: "A sharper digital foundation for a brand built to be found.",
-    deliverables: "Website · SEO · Google & Meta Ads",
+    description: "We developed the website and applied SEO to strengthen search visibility, alongside targeted Google and Meta Ads campaigns.",
+    deliverables: "Website · SEO · Google Ads · Meta Ads",
   },
   {
     name: "Meritus AI",
     type: "Education · AI & robotics",
     theme: "project-meritus",
     mark: "m",
-    description: "Making the future of learning feel within reach.",
-    deliverables: "Website · SEO · Targeted campaigns",
+    description: "Website development, SEO, and targeted campaigns helped this AI and robotics education provider reach students and teachers.",
+    deliverables: "Website · SEO · Digital advertising",
   },
   {
     name: "Money Pechu",
-    type: "Finance · Audience growth",
+    type: "Digital presence · Audience growth",
     theme: "project-money",
     mark: "₹",
-    description: "Turning a good conversation into a community that grows.",
-    deliverables: "Website · Lead generation · Social content",
+    description: "We supported its digital presence and audience growth with lead campaigns and consistent social content and design.",
+    deliverables: "Website · Meta, Google & LinkedIn Ads · Social",
   },
   {
     name: "Aionion Capital",
-    type: "Finance · Lead generation",
+    type: "Digital ecosystem · Lead generation",
     theme: "project-aionion",
     mark: "A",
-    description: "A confident brand system for conversations that count.",
-    deliverables: "Website · Multi-platform ads · Brand design",
+    description: "We developed the website, ran multi-platform lead generation, and created social content and designs for consistent brand communication.",
+    deliverables: "Website · Meta, Google & LinkedIn Ads · Social design",
   },
 ];
 
@@ -260,9 +302,9 @@ function HomePage() {
       <section id="home" className="hero-section relative scroll-mt-20">
         <div className="page-container hero-layout">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT CREATIVE STUDIO · EST. WITH INTENTION</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> RESEARCH · CREATIVITY · DIGITAL GROWTH</p>
             <h1>We build brands<br />around <em>people.</em></h1>
-            <p className="hero-deck">We build brands through research, creativity and strategic digital experiences. With 15+ years of combined experience in design, video, user experience and digital marketing, we help businesses build meaningful brands and create impactful experiences.</p>
+            <p className="hero-deck">With over 15 years of combined experience in design, video, user experience, and strategic digital marketing, we help businesses build meaningful brands and impactful digital experiences.</p>
             <div className="hero-actions">
               <Button asChild className="h-12 rounded-sm bg-brand px-6 font-semibold text-primary-foreground hover:bg-brand-dark">
                 <a href="#work">Explore our work <ArrowRight size={16} /></a>
@@ -271,7 +313,7 @@ function HomePage() {
             </div>
             <div className="hero-proof">
               <div className="proof-mark" aria-hidden="true"><Check size={17} /></div>
-              <p><strong>15+ years combined experience</strong><span>Research-led. People-first. Built for growth.</span></p>
+              <p><strong>15+ years of combined experience</strong><span>People-first research. Creativity with purpose. Built for growth.</span></p>
             </div>
           </div>
           <div className="hero-image-wrap">
@@ -293,23 +335,23 @@ function HomePage() {
             <h2>Our process begins<br />with <em>people,</em> not pixels.</h2>
           </div>
           <div className="about-body">
-            <blockquote>“Our process begins with people, not pixels. Great design begins with understanding, not aesthetics.”</blockquote>
+            <blockquote>“Great design begins with understanding, not aesthetics. Our process begins with people, not pixels.”</blockquote>
             <div className="about-description">
-              <p>We listen closely, ask better questions and look for what really makes your audience tick. Because the most memorable brands don’t just look right; they feel right to the people they’re for.</p>
-              <p>From user research and content strategy to visual storytelling, websites and performance campaigns, we bring every part of your digital presence together with purpose.</p>
+              <p>We start by understanding your audience, their expectations, and the challenges they face. These insights help us find the right solutions and shape a clear strategy.</p>
+              <p>Then we turn that strategy into purposeful content, creative design, professional video, intuitive digital experiences, and marketing that connects your brand with the right people.</p>
               <a href="#approach" className="text-action">A closer look at our approach <ArrowRight size={16} /></a>
             </div>
           </div>
           <div className="purpose-grid">
             <article className="purpose-card purpose-mission">
               <span className="purpose-icon"><Target size={20} /></span><p className="eyebrow">OUR MISSION</p>
-              <h3>Make meaningful work that makes a difference.</h3>
-              <p>Build brands that understand people, communicate with purpose and grow through meaningful digital experiences.</p>
+              <h3>Build brands that understand people.</h3>
+              <p>Our mission is to help brands communicate with purpose and grow through meaningful digital experiences.</p>
             </article>
             <article className="purpose-card purpose-vision">
               <span className="purpose-icon"><Sparkles size={20} /></span><p className="eyebrow">OUR VISION</p>
-              <h3>Stay curious. Keep moving forward.</h3>
-              <p>Evolve with emerging technologies and turn them into thoughtful, user-centred solutions that create what’s next.</p>
+              <h3>Turn emerging technology into human-centred solutions.</h3>
+              <p>Our vision is to embrace change, solve real-world challenges, and keep branding and digital marketing at the heart of what we do.</p>
             </article>
             <div className="purpose-stat"><span className="stat-number">15<span>+</span></span><p>years of shared<br />creative experience</p><span className="stat-rule" /></div>
           </div>
@@ -319,8 +361,8 @@ function HomePage() {
       <section id="approach" className="section-pad approach-section scroll-mt-20">
         <div className="page-container">
           <div className="section-heading approach-heading">
-            <div><p className="eyebrow"><span className="eyebrow-line" /> THE WAY WE WORK</p><h2>Good work starts<br />with <em>good questions.</em></h2></div>
-            <p className="section-intro">A considered process gets everyone moving in the same direction. Here’s how we turn a challenge into momentum.</p>
+            <div><p className="eyebrow"><span className="eyebrow-line" /> OUR APPROACH</p><h2>Understand. Strategize.<br /><em>Create. Connect. Grow.</em></h2></div>
+            <p className="section-intro">Every project starts with the business, its audience, and its challenges. We combine research, strategy, creative work, and marketing to build digital solutions with purpose.</p>
           </div>
           <div className="process-tabs" role="tablist" aria-label="Our five-step process">
             {approach.map((step, index) => (
@@ -351,18 +393,18 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="cta-band"><div className="page-container"><h2>Let’s make something together!</h2><a href="#contact" className="cta-pill">Get in touch <ArrowRight size={16} /></a></div></section>
+      <section className="cta-band"><div className="page-container"><h2>From audience insight to meaningful growth.</h2><a href="#contact" className="cta-pill">Talk about your project <ArrowRight size={16} /></a></div></section>
 
       <section id="services" className="section-pad services-section scroll-mt-20">
         <div className="page-container">
           <div className="section-heading services-heading">
-            <div><p className="eyebrow"><span className="eyebrow-line" /> WHAT WE BRING TO THE TABLE</p><h2>Thoughtful by design.<br /><em>Strategic by nature.</em></h2></div>
-            <div className="services-aside"><p>We understand the problem.<br />We create the solution.<br />We deliver the impact.</p><ArrowDownRight size={24} /></div>
+            <div><p className="eyebrow"><span className="eyebrow-line" /> OUR EXPERTISE</p><h2>Turning business challenges<br />into <em>digital opportunities.</em></h2></div>
+            <div className="services-aside"><p>Content. Creativity.<br />Technology. Marketing.<br />All working toward growth.</p><ArrowDownRight size={24} /></div>
           </div>
           <div className="services-grid">
             {services.map((service) => {
               const ServiceIcon = service.icon;
-              return <article key={service.number} className="service-item"><span className="service-number">{service.number}</span><span className="service-icon"><ServiceIcon size={22} strokeWidth={1.7} /></span><div><h3>{service.title}</h3><p>{service.number === "07" ? "Google Ads · Meta Ads" : "Insightful thinking, made practical."}</p></div><ArrowUpRight className="service-arrow" size={18} /></article>;
+              return <article key={service.number} className="service-item"><span className="service-number">{service.number}</span><span className="service-icon"><ServiceIcon size={22} strokeWidth={1.7} /></span><div><h3>{service.title}</h3><p>{service.detail}</p><p className="service-value">Business value · {service.value}</p></div><ArrowUpRight className="service-arrow" size={18} /></article>;
             })}
           </div>
         </div>
@@ -370,7 +412,7 @@ function HomePage() {
 
       <section id="team" className="section-pad team-section scroll-mt-20">
         <div className="page-container">
-          <div className="section-heading team-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> THE PEOPLE BEHIND THE WORK</p><h2>Different expertise.<br /><em>One creative vision.</em></h2></div><p className="section-intro">Meet the minds behind our creativity—a team of designers, strategists, marketers and technology enthusiasts.</p></div>
+          <div className="section-heading team-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> OUR TEAM</p><h2>Different expertise.<br /><em>One creative vision.</em></h2></div><p className="section-intro">Designers, strategists, marketers, and technology enthusiasts united by a shared passion for building brands and meaningful digital experiences.</p></div>
           <div className="team-grid">
             {team.map((person, index) => <article key={person.name} className="team-card">
               <div className={`team-art ${person.tone}`}><span className="team-art-index">0{index + 1} / THE STUDIO</span><span className="team-monogram">{person.initial}</span><span className="team-art-stamp">N<span>®</span></span></div>
@@ -392,11 +434,11 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="cta-band"><div className="page-container"><h2>We make brands to stand out!</h2><a href="#work" className="cta-pill">Learn more <ArrowRight size={16} /></a></div></section>
+      <section className="cta-band"><div className="page-container"><h2>We turn insights into ideas, experiences, and growth.</h2><a href="#work" className="cta-pill">Explore our work <ArrowRight size={16} /></a></div></section>
 
       <section id="contact" className="contact-section scroll-mt-20">
         <div className="page-container contact-layout">
-          <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> LET’S MAKE SOMETHING MATTER</p><h2>We don’t just build digital experiences.<br /><em>We build opportunities for brands to grow.</em></h2><p>Tell us what you’re working on—we’d love to hear about it.</p><div className="contact-side-note"><span className="contact-note-icon"><Send size={17} /></span><span>GOOD THINGS START WITH A CONVERSATION.</span></div></div>
+          <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> LET’S MAKE SOMETHING MATTER</p><h2>We don’t just build digital experiences.<br /><em>We build opportunities for brands to grow.</em></h2><p>Tell us about your audience, your business goals, and the challenges you want to solve.</p><div className="contact-side-note"><span className="contact-note-icon"><Send size={17} /></span><span>GOOD THINGS START WITH A CONVERSATION.</span></div></div>
           <div className="contact-form-wrap">
             <form onSubmit={onSubmit} noValidate>
               <div className="form-row"><label className="form-field"><span>Your name</span><input name="name" autoComplete="name" placeholder="Jane Smith" maxLength={100} aria-invalid={!!fieldErrors.name} />{fieldErrors.name && <span className="field-error">{fieldErrors.name}</span>}</label><label className="form-field"><span>Work email</span><input name="email" type="email" autoComplete="email" placeholder="jane@company.com" maxLength={255} aria-invalid={!!fieldErrors.email} />{fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}</label></div>
@@ -409,7 +451,7 @@ function HomePage() {
         </div>
       </section>
 
-      <footer className="site-footer"><div className="page-container"><div className="footer-main"><a href="#home" className="brand-lockup"><span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span><span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span></a><p>Made with care.<br />Built for what’s next.</p><a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Northstar Creative Studio. All rights reserved.</p><div>{navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}</div><span>CHENNAI · EVERYWHERE</span></div></div></footer>
+      <footer className="site-footer"><div className="page-container"><div className="footer-main"><a href="#home" className="brand-lockup"><span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span><span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span></a><p>Insights into ideas.<br />Experiences into growth.</p><a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Northstar Creative Studio. All rights reserved.</p><div>{navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}</div><span>BRANDING · DIGITAL · GROWTH</span></div></div></footer>
     </main>
   );
 }
