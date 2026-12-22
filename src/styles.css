@@ -192,7 +192,6 @@
 .brand-lockup { display: inline-flex; align-items: center; gap: 9px; color: var(--color-foreground); text-decoration: none; }
 .brand-symbol { display: grid; width: 38px; height: 38px; place-items: center; color: var(--color-brand); }
 .brand-type { position: relative; font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 1; }
-.brand-type > span { position: absolute; top: 1px; right: -10px; font-size: 9px; color: var(--color-brand); }
 .brand-type small { display: block; margin-top: 5px; font-size: 8px; font-weight: 600; letter-spacing: .13em; color: var(--color-muted-foreground); }
 .nav-link { color: var(--color-muted-foreground); font-size: 13px; font-weight: 500; text-decoration: none; transition: color 180ms ease; }
 .nav-link:hover, .nav-link:focus-visible { color: var(--color-brand); }

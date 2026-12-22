@@ -25,7 +25,7 @@ import {
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 
-import studioImage from "@/assets/northstar-agency-studio.jpg";
+import studioImage from "@/assets/theos-digital-agency-studio.jpg";
 import { Button } from "@/components/ui/button";
 import { HeroScene, Marquee, MotionLayer } from "@/components/motion-layer";
 
@@ -208,13 +208,13 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "Northstar Studio — Brands built around people" },
+      { title: "Theos Digital — Brands built around people" },
       {
         name: "description",
         content:
           "Research-led branding, design, digital experiences and performance marketing for businesses ready to grow with purpose.",
       },
-      { property: "og:title", content: "Northstar Studio — Brands built around people" },
+      { property: "og:title", content: "Theos Digital — Brands built around people" },
       {
         property: "og:description",
         content: "Research-led creative and digital experiences built to move brands forward.",
@@ -261,9 +261,9 @@ function HomePage() {
       <MotionLayer />
       <header className="site-header sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <nav className="page-container flex h-[76px] items-center justify-between" aria-label="Main navigation">
-          <a href="#home" className="brand-lockup" aria-label="Northstar Studio home" onClick={closeMenu}>
+          <a href="#home" className="brand-lockup" aria-label="Theos Digital home" onClick={closeMenu}>
             <span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span>
-            <span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span>
+            <span className="brand-type">Theos Digital<small>CREATIVE STUDIO</small></span>
           </a>
           <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
@@ -451,7 +451,7 @@ function HomePage() {
         </div>
       </section>
 
-      <footer className="site-footer"><div className="page-container"><div className="footer-main"><a href="#home" className="brand-lockup"><span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span><span className="brand-type">northstar<span>®</span><small>CREATIVE STUDIO</small></span></a><p>Insights into ideas.<br />Experiences into growth.</p><a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Northstar Creative Studio. All rights reserved.</p><div>{navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}</div><span>BRANDING · DIGITAL · GROWTH</span></div></div></footer>
+      <footer className="site-footer"><div className="page-container"><div className="footer-main"><a href="#home" className="brand-lockup"><span className="brand-symbol" aria-hidden="true"><Asterisk size={24} strokeWidth={2.5} /></span><span className="brand-type">Theos Digital<small>CREATIVE STUDIO</small></span></a><p>Insights into ideas.<br />Experiences into growth.</p><a href="#home" className="back-to-top" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Theos Digital. All rights reserved.</p><div>{navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}</div><span>BRANDING · DIGITAL · GROWTH</span></div></div></footer>
     </main>
   );
 }
