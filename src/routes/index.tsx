@@ -28,6 +28,7 @@ import { z } from "zod";
 import studioImage from "@/assets/theos-digital-agency-studio.jpg";
 import { Button } from "@/components/ui/button";
 import { HeroScene, Marquee, MotionLayer } from "@/components/motion-layer";
+import { StudioScrollStory } from "@/components/studio-scroll-story";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -326,6 +327,7 @@ function HomePage() {
         </div>
       </section>
 
+      <StudioScrollStory />
       <Marquee />
 
       <section id="about" className="section-pad about-section scroll-mt-20">
