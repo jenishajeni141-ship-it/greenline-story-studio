@@ -18,6 +18,7 @@ export function StudioScrollStory() {
     const section = sectionRef.current;
     if (!section) return;
 
+    const stage = section.querySelector<HTMLElement>(".scroll-story-stage");
     const words = Array.from(section.querySelectorAll<HTMLElement>("[data-story-word]"));
     const tiles = Array.from(section.querySelectorAll<HTMLElement>("[data-story-tile]"));
     const progress = section.querySelector<HTMLElement>("[data-story-progress]");
@@ -50,12 +51,12 @@ export function StudioScrollStory() {
       }
 
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-      const startOffset = window.innerHeight * 0.55;
-      const amount = clamp((window.scrollY - sectionTop + startOffset) / (travel + startOffset));
+      const stickyOffset = stage?.offsetTop ?? 0;
+      const travel = Math.max(1, section.offsetHeight - (stage?.offsetHeight ?? window.innerHeight));
+      const amount = clamp((window.scrollY - (sectionTop - stickyOffset)) / travel);
 
       words.forEach((word, index) => {
-        const revealStart = 0.08 + index * 0.3;
+        const revealStart = index === 0 ? -0.3 : 0.16 + (index - 1) * 0.35;
         const reveal = clamp((amount - revealStart) / 0.2);
         word.style.opacity = String(reveal);
         word.style.transform = `translate3d(0, ${(1 - reveal) * 18}px, 0)`;
